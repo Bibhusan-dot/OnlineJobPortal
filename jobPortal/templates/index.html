@@ -1,0 +1,61 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="cyber-pattern">
+<head>
+    <meta charset="UTF-8">
+    <title>Job Applicant</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="stylesheet" href="{% static 'button.css' %}">
+    <link rel="stylesheet" href="{% static 'pattern.css' %}">
+</head>
+<body>
+<div class="navbar">
+    <a href="#" style="margin:20px">Home</a>
+    <a href="#">About Us</a>
+</div>
+<div class="functions">
+    <label style="border-bottom: 2px solid grey;">Enter applicant information</label>
+    <br>
+    <form method="post" action="{% url 'create' %}">
+        {% csrf_token %}
+        <label for="name">Name</label>
+        <br>
+        <input type="text" name="name" id="name">
+        <br>
+        <label for="exp">Job Experience</label>
+        <br>
+        <input type="number" name="exp" id="exp">
+        <button type='submit'>
+            <span class="button_top">Click me</span>
+        </button>
+    </form>
+
+    <form method="post" action="{% url 'search' %}">
+        {% csrf_token %}
+        <label>Enter the name you want to search</label>
+        <br>
+        <input type="text" name="search" id="search">
+        <br>
+        <button type="submit">
+            <span class="button_top">Click me</span>
+        </button>
+    </form>
+    <br>
+    <form method="post" action="{% url 'delete' %}">
+        {% csrf_token %}
+        <label>Type name which you want to delete</label>
+        <br>
+        <input type="text" name="delete" id="delete">
+        <br>
+        <button type="submit">
+            <span class="button_top">Submit</span>
+        </button>
+    </form>
+    <a href="{% url 'applicants' %}" target="_blank">Applicants</a>
+
+</div>
+<footer>
+    <div class="findus">{% include 'findus.html' %}</div>
+</footer>
+</body>
+</html>

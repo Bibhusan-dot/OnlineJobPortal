@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Applicants</title>
+</head>
+<body>
+<div class="show_applicants">
+    {% for object in obj %}
+        <ul>
+            <li>
+                <label for="name">Name:</label>
+                <p name="name" id="name" style="display: inline">{{ object.name }}</p>
+                <br>
+                <label for="job">Experience:</label>
+                <p name="job" id="job" style="display: inline">{{ object.experience }}</p>
+            </li>
+        </ul>
+    {% endfor %}
+</div>
+</body>
+</html>
